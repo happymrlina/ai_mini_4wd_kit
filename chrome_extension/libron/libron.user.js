@@ -6,7 +6,7 @@
 // @include       https://www.amazon.*
 // @include       http://www.amazon.*
 // @license       MIT License(http://en.wikipedia.org/wiki/MIT_License)
-// @version       3.0.14
+// @version       3.0.15
 // @updateURL     https://userscripts.org/scripts/source/73877.meta.js
 // @downloadURL   https://userscripts.org/scripts/source/73877.user.js
 // @grant         GM_setValue
@@ -14,7 +14,7 @@
 // ==/UserScript==
 
 var libron = libron ? libron : new Object();
-libron.version = "3.0.14";
+libron.version = "3.0.15";
 
 // http://ja.wikipedia.org/wiki/都道府県 の並び順
 libron.prefectures = ["北海道",
@@ -121,13 +121,7 @@ libron.createElement = function(tagName, attributes, content) {
   return dom;
 }
 
-if (isGreasemonkey()) {
-  main();
-} else {
-  function onReadyGM(){
-    main();
-  }
-}
+main();
 
 /*
  * メイン
@@ -748,46 +742,10 @@ function replaceWithLibraryLink(json){
   }
 }
 
-// *Safari Extension Specific*
 function GM_setValue(key, value) {
   localStorage.setItem(key, value);
 }
 
-// *Safari Extension Specific*
 function GM_getValue(key) {
   return localStorage.getItem(key);
-}
-
-// *Safari Extension Specific*
-function getResponse(theMessageEvent) {
-  if (theMessageEvent.name === "libraryInfoResponse") {
-    var responseText = (theMessageEvent.message)[0];
-    var cityListResponseText = (theMessageEvent.message)[1];
-    var prefecture = (theMessageEvent.message)[2];
-    var univ = (theMessageEvent.message)[3];
-    var city_list_match = cityListResponseText.match(/^loadcity\((.*)\);(\n)*$/);
-    var cities = JSON.parse(city_list_match[1]);
-    var match = responseText.match(/^callback\((.*)\);(\n)*$/);
-
-    libron.libraries[prefecture] = JSON.parse(match[1]);
-    libron.libraryNames[prefecture] = createLibraryNames(prefecture, libron.libraries, cities[prefecture]);
-
-    var selectBoxDiv = document.getElementById("libron_select_box");
-    if (selectBoxDiv) {
-      selectBoxDiv.replaceChild(createLibrarySelectBox(prefecture, libron.libraryNames[prefecture], univ), selectBoxDiv.childNodes[3]);
-    }
-  } else if (theMessageEvent.name === "checkLibraryResponse") {
-    var responseText = (theMessageEvent.message)[0];
-    var match = responseText.match(/^callback\((.*)\);(\n)*$/);
-    var json = JSON.parse(match[1]);
-    replaceWithLibraryLink(json);
-  } else if (theMessageEvent.name === "getNewsResponse") {
-    var responseText = (theMessageEvent.message)[0];
-    var newsSpan = document.getElementById("libron_news");
-    newsSpan.innerHTML = responseText;
-  }
-}
-
-function isGreasemonkey() {
-  return (typeof isChromeExtension == "undefined");
 }
