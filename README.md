@@ -1,4 +1,4 @@
-# genome
+# fiesta
 
 2010年よりKanColleViewerはオープンソースかつ無料で提供しております。継続して開発を続けるためには、使っていただいている皆さまからの支援が必要です。[一杯のコーヒー](https://www.buymeacoffee.com/champierre)という形でサポートをいただけると大変ありがたく思います。
 
